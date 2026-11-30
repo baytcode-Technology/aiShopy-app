@@ -1,5 +1,6 @@
 import { Caption, Heading, Muted } from '@/components/ui/Typography'
 import FontAwesome from '@expo/vector-icons/FontAwesome'
+import { useAppTheme } from '@src/contexts/theme-context'
 import { cn } from '@src/lib/cn'
 import { shadows } from '@src/lib/shadows'
 import Colors from '@src/theme/colors'
@@ -27,7 +28,6 @@ export function PlanCard({
   emoji,
   title,
   price,
-  compareAtPrice,
   subtitle,
   features,
   isCurrent = false,
@@ -38,18 +38,25 @@ export function PlanCard({
   className,
 }: Props) {
   const isStarterLimited = tone === 'starter-limited'
-  const isTrialOffer = tone === 'trial-offer' && !!compareAtPrice
+  const isTrialOffer = tone === 'trial-offer'
+  const { isDark } = useAppTheme()
 
   const card = (
     <View
       className={cn(
         'rounded-[28px] border bg-surface overflow-hidden',
         isStarterLimited
-          ? selected
-            ? 'border-[#EF4444] bg-[#FEF2F2]'
-            : 'border-[#FECACA] bg-[#FEF2F2]'
+          ? isDark
+            ? selected
+              ? 'border-ink'
+              : 'border-gray-200'
+            : selected
+              ? 'border-[#EF4444] bg-[#FEF2F2]'
+              : 'border-[#FECACA] bg-[#FEF2F2]'
           : isTrialOffer && selected
-            ? 'border-brand-green bg-[#E8F8EC]'
+            ? isDark
+              ? 'border-brand-green'
+              : 'border-brand-green bg-[#E8F8EC]'
             : selected
               ? 'border-brand-primary'
               : 'border-gray-200',
@@ -65,10 +72,7 @@ export function PlanCard({
 
             {isTrialOffer ? (
               <View className="mt-3">
-                <Text className="text-[17px] font-semibold text-gray-500 line-through">
-                  {compareAtPrice}
-                </Text>
-                <View className="flex-row items-center flex-wrap gap-2 mt-1">
+                <View className="flex-row items-center flex-wrap gap-2">
                   <Text
                     className="text-[28px] font-extrabold leading-8"
                     style={{ color: Colors.brand.green }}
@@ -77,7 +81,7 @@ export function PlanCard({
                   </Text>
                   <View className="rounded-full bg-brand-green/15 px-2.5 py-1">
                     <Caption className="text-[10px] uppercase tracking-widest text-brand-green font-bold">
-                      1st month
+                      14 days free
                     </Caption>
                   </View>
                 </View>

@@ -150,6 +150,7 @@ export default function ShopPoliciesScreen() {
   const [hasPhysicalStore, setHasPhysicalStore] = useState(false)
   const [address, setAddress] = useState('')
   const [hours, setHours] = useState('')
+  const [customerWhatsapp, setCustomerWhatsapp] = useState('')
   const [defaultDays, setDefaultDays] = useState('')
   const [deliveryFee, setDeliveryFee] = useState('')
   const [freeAbove, setFreeAbove] = useState('')
@@ -171,6 +172,7 @@ export default function ShopPoliciesScreen() {
     setHasPhysicalStore(p.has_physical_store)
     setAddress(p.address ?? '')
     setHours(p.hours ?? '')
+    setCustomerWhatsapp(p.customer_whatsapp ?? '')
     setDefaultDays(numField(p.default_delivery_business_days))
     setDeliveryFee(numField(p.delivery_fee))
     setFreeAbove(numField(p.free_delivery_above))
@@ -188,9 +190,14 @@ export default function ShopPoliciesScreen() {
   }, [store])
 
   const feeNumber = Number(deliveryFee)
-  const shopSummary = hasPhysicalStore
-    ? joinSummary(['Physical shop', hours.trim()], 'Physical shop')
-    : 'Online only'
+  const shopSummary = joinSummary(
+    [
+      hasPhysicalStore ? 'Physical shop' : 'Online only',
+      hasPhysicalStore ? hours.trim() : false,
+      customerWhatsapp.trim() ? 'WhatsApp' : false,
+    ],
+    hasPhysicalStore ? 'Physical shop' : 'Online only',
+  )
   const deliverySummary = joinSummary(
     [
       defaultDays.trim() ? `${defaultDays.trim()} days` : false,
@@ -221,6 +228,7 @@ export default function ShopPoliciesScreen() {
       hasPhysicalStore: p.has_physical_store,
       address: p.address ?? '',
       hours: p.hours ?? '',
+      customerWhatsapp: p.customer_whatsapp ?? '',
       defaultDays: numField(p.default_delivery_business_days),
       deliveryFee: numField(p.delivery_fee),
       freeAbove: numField(p.free_delivery_above),
@@ -245,6 +253,7 @@ export default function ShopPoliciesScreen() {
         hasPhysicalStore,
         address,
         hours,
+        customerWhatsapp,
         defaultDays,
         deliveryFee,
         freeAbove,
@@ -270,6 +279,7 @@ export default function ShopPoliciesScreen() {
           has_physical_store: hasPhysicalStore,
           address,
           hours,
+          customer_whatsapp: customerWhatsapp,
           default_delivery_business_days: defaultDays,
           delivery_fee: deliveryFee,
           free_delivery_above: freeAbove,
@@ -302,6 +312,7 @@ export default function ShopPoliciesScreen() {
     deliveryFee,
     exchangeAllowed,
     freeAbove,
+    customerWhatsapp,
     hasPhysicalStore,
     hours,
     nextDay,
@@ -354,6 +365,18 @@ export default function ShopPoliciesScreen() {
             onChangeText={setHours}
             placeholder="Mon–Sat 10am–8pm"
           />
+          <View className="gap-2">
+            <Input
+              label="Customer WhatsApp"
+              value={customerWhatsapp}
+              onChangeText={setCustomerWhatsapp}
+              placeholder="91XXXXXXXXXX"
+              keyboardType="phone-pad"
+            />
+            <Muted className="px-1 text-[13px] leading-5">
+              Leave blank to hide the WhatsApp button on the store website.
+            </Muted>
+          </View>
         </SectionCard>
 
         <SectionCard

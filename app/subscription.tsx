@@ -9,6 +9,7 @@ import FontAwesome from "@expo/vector-icons/FontAwesome";
 import {
   createSubscriptionCheckout,
   fetchSubscriptionPricing,
+  startSubscriptionTrial,
   syncAppleSubscription,
   verifySubscriptionPayment,
   type SubscriptionCheckoutData,
@@ -28,7 +29,9 @@ import {
   BUSINESS_FEATURES,
   STARTER_FEATURES,
   formatSubscriptionExpiry,
+  getBusinessAfterTrialLabel,
   getBusinessPriceLabel,
+  getTrialContinueCopy,
   getPlanLabel,
   getStorePlan,
   hasPremiumAccess,
@@ -67,21 +70,14 @@ export default function SubscriptionScreen() {
   // StoreKit priceString can return the USD base tier ($19.99) and confuse users.
   const indiaStore = isIndiaStore(store);
 
-  const businessPrice = useAppleIap
-    ? indiaStore
-      ? getBusinessPriceLabel(store)
-      : (iosPriceLabel ?? getBusinessPriceLabel(store))
-    : premium
-      ? getBusinessPriceLabel(store)
-      : pricing?.price_label;
-  const businessCompareAtPrice =
-    !useAppleIap && !premium && pricing?.trial_eligible
-      ? pricing.compare_at_label
-      : undefined;
-  const businessTone =
-    !useAppleIap && !premium && pricing?.trial_eligible
-      ? ("trial-offer" as const)
-      : ("default" as const);
+  const trialOffer = !premium && Boolean(pricing?.trial_eligible);
+  const businessPrice =
+    useAppleIap && !indiaStore
+      ? (iosPriceLabel ?? getBusinessPriceLabel(store))
+      : getBusinessPriceLabel(store);
+  const businessTone = trialOffer
+    ? ("trial-offer" as const)
+    : ("default" as const);
 
   useEffect(() => {
     setSelectedPlan(currentPlan);
@@ -94,32 +90,40 @@ export default function SubscriptionScreen() {
   }, [store?.id]);
 
   useEffect(() => {
-    if (useAppleIap) {
-      if (indiaStore) {
-        setIosPriceLabel(null);
-        setPricingLoading(false);
-        return;
-      }
-
-      setPricingLoading(true);
-      void getBusinessPackagePriceString()
-        .then(setIosPriceLabel)
-        .catch(() => setIosPriceLabel(null))
-        .finally(() => setPricingLoading(false));
-      return;
-    }
-
-    if (premium || !store?.id) {
+    if (!store?.id || premium) {
       setPricing(null);
       setPricingLoading(false);
+      if (!useAppleIap || indiaStore || premium) setIosPriceLabel(null);
       return;
     }
 
+    let cancelled = false;
     setPricingLoading(true);
-    void fetchSubscriptionPricing(store.id)
-      .then(setPricing)
-      .catch(() => setPricing(null))
-      .finally(() => setPricingLoading(false));
+    const pricingPromise = fetchSubscriptionPricing(store.id)
+      .then((quote) => {
+        if (!cancelled) setPricing(quote);
+      })
+      .catch(() => {
+        if (!cancelled) setPricing(null);
+      });
+    const iosPromise =
+      useAppleIap && !indiaStore
+        ? getBusinessPackagePriceString()
+            .then((label) => {
+              if (!cancelled) setIosPriceLabel(label);
+            })
+            .catch(() => {
+              if (!cancelled) setIosPriceLabel(null);
+            })
+        : Promise.resolve();
+
+    void Promise.all([pricingPromise, iosPromise]).finally(() => {
+      if (!cancelled) setPricingLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [indiaStore, premium, store?.id, useAppleIap]);
 
   const finishAppleActivation = useCallback(async () => {
@@ -136,13 +140,20 @@ export default function SubscriptionScreen() {
   const handleSubscribe = async () => {
     if (!store?.id) return;
 
-    if (Platform.OS === "web") {
-      showWarning("Subscribe on the mobile app to complete payment.");
-      return;
-    }
-
     setSubscribing(true);
     try {
+      if (!useAppleIap && pricing?.trial_eligible) {
+        await startSubscriptionTrial(store.id);
+        await refreshStore();
+        router.replace("/subscription-success" as Href);
+        return;
+      }
+
+      if (Platform.OS === "web") {
+        showWarning("Subscribe on the mobile app to complete payment.");
+        return;
+      }
+
       if (useAppleIap) {
         const pkg = await getBusinessPackage();
         if (!pkg) {
@@ -212,8 +223,9 @@ export default function SubscriptionScreen() {
     }
   };
 
-  const subscribeLabel =
-    useAppleIap || !pricing?.trial_eligible ? "Subscribe" : "Start trial";
+  const subscribeLabel = pricing?.trial_eligible
+    ? "Start 14-day free trial"
+    : "Subscribe";
   const showPlanCards = premium || !pricingLoading;
   const businessPriceLabel = businessPrice ?? getBusinessPriceLabel(store);
 
@@ -298,8 +310,13 @@ export default function SubscriptionScreen() {
               emoji="🚀"
               title="AiShopy Business"
               price={businessPriceLabel}
-              compareAtPrice={businessCompareAtPrice}
-              subtitle={premium ? undefined : "Everything in Starter +"}
+              subtitle={
+                premium
+                  ? undefined
+                  : trialOffer
+                    ? getBusinessAfterTrialLabel(store)
+                    : "Everything in Starter +"
+              }
               features={BUSINESS_FEATURES}
               selected={selectedPlan === "business"}
               tone={businessTone}
@@ -337,6 +354,11 @@ export default function SubscriptionScreen() {
         ) : null}
 
         <View className="gap-3 px-1">
+          {trialOffer ? (
+            <Muted className="text-[13px] leading-5">
+              {getTrialContinueCopy(store, useAppleIap)}
+            </Muted>
+          ) : null}
           <Muted className="text-[13px] leading-5">
             Auto-renewable subscription: AiShopy Business. Length: 1 month.
             Price: {businessPriceLabel}.

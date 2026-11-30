@@ -77,6 +77,22 @@ export function getBusinessPriceLabel(
   return isIndiaStore(store) ? '₹999 / month' : '$20 / month'
 }
 
+export function getBusinessAfterTrialLabel(
+  store: Pick<Store, 'country'> | null | undefined
+): string {
+  return isIndiaStore(store) ? 'Then ₹999/month' : 'Then $20/month'
+}
+
+export function getTrialContinueCopy(
+  store: Pick<Store, 'country'> | null | undefined,
+  apple: boolean
+): string {
+  const price = isIndiaStore(store) ? '₹999/month' : '$20/month'
+  return apple
+    ? `After 14 days, Apple charges ${price} unless you cancel.`
+    : `No charge today. After 14 days, continue at ${price}.`
+}
+
 export function getPlanLabel(plan: SubscriptionPlan): string {
   return PLAN_LABELS[plan]
 }

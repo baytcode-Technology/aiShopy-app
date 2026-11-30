@@ -123,7 +123,7 @@ export function RazorpayWebCheckout({
     if (!checkout) return null
     const checkoutDescription =
       description ??
-      (checkout.is_trial ? 'Business plan — 1st month trial' : 'Business plan — 1 month')
+      'Business plan — 1 month'
     return buildCheckoutHtml({
       key: checkout.key_id,
       amount: checkout.amount,

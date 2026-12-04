@@ -41,6 +41,10 @@ import {
 } from "@src/lib/subscription";
 import { showError, showSuccess, showWarning } from "@src/lib/toast";
 import {
+  logMetaStartTrial,
+  logMetaSubscriptionPurchase,
+} from "@src/lib/meta-app-events";
+import {
   PRIVACY_POLICY_URL,
   TERMS_OF_USE_URL,
 } from "@src/lib/support-contact";
@@ -144,6 +148,7 @@ export default function SubscriptionScreen() {
     try {
       if (!useAppleIap && pricing?.trial_eligible) {
         await startSubscriptionTrial(store.id);
+        logMetaStartTrial();
         await refreshStore();
         router.replace("/subscription-success" as Href);
         return;
@@ -162,6 +167,10 @@ export default function SubscriptionScreen() {
           );
         }
         await purchaseBusinessPackage(pkg);
+        logMetaSubscriptionPurchase({
+          amount: pkg.product.price,
+          currency: pkg.product.currencyCode,
+        });
         await finishAppleActivation();
         return;
       }
@@ -210,6 +219,13 @@ export default function SubscriptionScreen() {
         razorpay_signature: payment.razorpay_signature,
       });
 
+      logMetaSubscriptionPurchase({
+        amount:
+          checkoutSession.regular_amount > 0
+            ? checkoutSession.regular_amount
+            : checkoutSession.amount / 100,
+        currency: checkoutSession.currency,
+      });
       setCheckoutSession(null);
       await refreshStore();
       router.replace("/subscription-success" as Href);

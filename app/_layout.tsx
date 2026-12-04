@@ -14,6 +14,7 @@ import { ChatSocketProvider } from '@src/contexts/chat-socket-context'
 import { StoreNotificationsProvider } from '@src/contexts/store-notifications-context'
 import { AppThemeProvider } from '@src/contexts/theme-context'
 import { toastConfig } from '@/components/ui/ToastConfig'
+import { prepareMetaTracking } from '@src/lib/meta-app-events'
 
 export { ErrorBoundary } from 'expo-router'
 
@@ -34,6 +35,10 @@ export default function RootLayout() {
       SplashScreen.hideAsync()
     }
   }, [loaded])
+
+  useEffect(() => {
+    void prepareMetaTracking()
+  }, [])
 
   if (!loaded) {
     return null

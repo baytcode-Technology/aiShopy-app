@@ -1,3 +1,4 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { Button } from "@/components/ui/Button";
 import { Caption, Muted } from "@/components/ui/Typography";
 import {
@@ -13,7 +14,7 @@ import { getErrorMessage } from "@src/lib/api-error";
 import { useStore } from "@src/contexts/store-context";
 import * as Clipboard from "expo-clipboard";
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text,  View } from "react-native";
 
 function CopyRow({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false);
@@ -315,7 +316,7 @@ export function CustomDomainPanel() {
           <Caption className="mb-1.5 text-[11px] uppercase tracking-widest text-gray-400">
             Your domain
           </Caption>
-          <TextInput
+          <KeyboardTextInput
             value={domainInput}
             onChangeText={setDomainInput}
             placeholder="shop.yourbrand.com"

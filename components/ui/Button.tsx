@@ -20,6 +20,7 @@ type Props = Omit<PressableProps, 'style'> & {
   size?: 'md' | 'lg'
   className?: string
   labelClassName?: string
+  spinnerColor?: string
   style?: StyleProp<ViewStyle>
   labelStyle?: StyleProp<TextStyle>
 }
@@ -46,15 +47,15 @@ export function Button({
   disabled,
   className,
   labelClassName,
+  spinnerColor: spinnerColorProp,
   labelStyle,
   style,
   ...props
 }: Props) {
   const isDisabled = disabled || loading
   const spinnerColor =
-    variant === 'outline' || variant === 'ghost'
-      ? Colors.brand.primary
-      : Colors.brand.onPrimary
+    spinnerColorProp ??
+    (variant === 'outline' || variant === 'ghost' ? Colors.brand.primary : Colors.brand.onPrimary)
 
   return (
     <Pressable

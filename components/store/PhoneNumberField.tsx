@@ -1,5 +1,6 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useEffect, useRef, useState } from 'react'
-import { Pressable, Text, TextInput, View } from 'react-native'
+import { Pressable, Text,  View } from 'react-native'
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import type { Country, CountryCode } from 'react-native-country-picker-modal'
 import { CountrySelectModal } from '@/components/store/CountrySelectModal'
@@ -120,7 +121,7 @@ export function PhoneNumberField({
 
         <Text className="text-[15px] font-semibold text-ink mr-3">+{callingCode}</Text>
 
-        <TextInput
+        <KeyboardTextInput
           value={nationalNumber}
           onChangeText={updateNational}
           placeholder="Mobile number"

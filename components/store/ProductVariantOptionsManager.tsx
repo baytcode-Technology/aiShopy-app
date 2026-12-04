@@ -14,7 +14,8 @@ import {
 import Colors from '@src/theme/colors'
 import type { ProductVariant } from '@src/types/product'
 import { useMemo, useState } from 'react'
-import { Pressable, Text, TextInput, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 
 type Props = {
   existingVariants: ProductVariant[]
@@ -151,7 +152,7 @@ export function ProductVariantOptionsManager({
                   <FontAwesome name="trash-o" size={14} color={Colors.text.secondary} />
                 </IconButton>
               </View>
-              <TextInput
+              <KeyboardTextInput
                 className={inputClass}
                 placeholder="e.g. Size"
                 placeholderTextColor={Colors.text.muted}
@@ -161,7 +162,7 @@ export function ProductVariantOptionsManager({
               <Caption>Values</Caption>
               {opt.values.map((val, vi) => (
                 <View key={vi} className="flex-row items-center gap-2">
-                  <TextInput
+                  <KeyboardTextInput
                     className={`${inputClass} flex-1`}
                     placeholder="e.g. XL"
                     placeholderTextColor={Colors.text.muted}
@@ -242,7 +243,7 @@ export function ProductVariantOptionsManager({
                         <Label className="mb-1 normal-case tracking-normal text-[10px]">
                           Price
                         </Label>
-                        <TextInput
+                        <KeyboardTextInput
                           className={miniInputClass}
                           value={v.price}
                           onChangeText={(price) => updateVariant(v.id, { price })}
@@ -255,7 +256,7 @@ export function ProductVariantOptionsManager({
                         <Label className="mb-1 normal-case tracking-normal text-[10px]">
                           Compare at
                         </Label>
-                        <TextInput
+                        <KeyboardTextInput
                           className={miniInputClass}
                           value={v.compareAtPrice}
                           onChangeText={(compareAtPrice) =>
@@ -270,7 +271,7 @@ export function ProductVariantOptionsManager({
                         <Label className="mb-1 normal-case tracking-normal text-[10px]">
                           Stock
                         </Label>
-                        <TextInput
+                        <KeyboardTextInput
                           className={miniInputClass}
                           value={v.stockQty}
                           onChangeText={(stockQty) => updateVariant(v.id, { stockQty })}
@@ -281,7 +282,7 @@ export function ProductVariantOptionsManager({
                         <Label className="mb-1 normal-case tracking-normal text-[10px]">
                           SKU
                         </Label>
-                        <TextInput
+                        <KeyboardTextInput
                           className={miniInputClass}
                           value={v.sku}
                           onChangeText={(sku) => updateVariant(v.id, { sku })}

@@ -1,7 +1,11 @@
-import { Modal as RNModal, Pressable, StyleSheet, View } from 'react-native'
+import { Modal as RNModal, Pressable, StyleSheet, Text, View } from 'react-native'
+import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Button } from '@/components/ui/Button'
 import { useInModalPortal } from '@/components/ui/Modal'
-import { Heading, Muted } from './Typography'
+import { cn } from '@src/lib/cn'
+import { Heading } from './Typography'
+
+const DANGER = '#E11D48'
 
 type Props = {
   visible: boolean
@@ -21,10 +25,14 @@ function ConfirmCard({
   message,
   confirmLabel,
   cancelLabel,
+  confirmVariant = 'primary',
+  tone = 'default',
   loading,
   onConfirm,
   onCancel,
 }: Props) {
+  const danger = tone === 'danger' || confirmVariant === 'danger'
+
   return (
     <View className="flex-1 justify-center px-6">
       <Pressable
@@ -35,9 +43,21 @@ function ConfirmCard({
         <View className="flex-1 bg-ink-overlay" />
       </Pressable>
 
-      <View className="bg-surface rounded-3xl border border-gray-200 p-6">
-        <Heading className="text-xl mb-2 text-ink">{title}</Heading>
-        <Muted className="text-[15px] leading-[22px] mb-6">{message}</Muted>
+      <View
+        className={cn(
+          'bg-surface rounded-3xl border p-6',
+          danger ? 'border-[#E11D48]' : 'border-gray-200',
+        )}
+      >
+        {danger ? (
+          <View className="w-11 h-11 rounded-2xl bg-[#FFE4E6] items-center justify-center mb-4">
+            <FontAwesome name="exclamation-triangle" size={18} color={DANGER} />
+          </View>
+        ) : null}
+        <Heading className={cn('text-xl mb-2', danger ? 'text-[#E11D48]' : 'text-ink')}>
+          {title}
+        </Heading>
+        <Text className="text-[15px] leading-[22px] mb-6 text-ink">{message}</Text>
 
         <View className="flex-row gap-3">
           <View className="flex-1">
@@ -51,9 +71,12 @@ function ConfirmCard({
           <View className="flex-1">
             <Button
               label={confirmLabel ?? 'Confirm'}
-              variant="primary"
+              variant={danger ? 'danger' : 'primary'}
               loading={loading}
               onPress={onConfirm}
+              className={danger ? 'bg-[#E11D48] border-[#E11D48]' : undefined}
+              labelClassName={danger ? 'text-white' : undefined}
+              spinnerColor={danger ? '#FFFFFF' : undefined}
             />
           </View>
         </View>

@@ -1,5 +1,6 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useEffect, useState, type ReactNode } from 'react'
-import { ActivityIndicator, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Text,  View } from 'react-native'
 import { Button } from '@/components/ui/Button'
 import {
   VariantImageTile,
@@ -168,7 +169,7 @@ export function VariantEditModal({
       <Field label="Price">
         <View className="flex-row items-center border border-gray-200 rounded-xl bg-gray-50 px-3">
           <Text className="text-base font-bold text-ink mr-1">{currencySymbol}</Text>
-          <TextInput
+          <KeyboardTextInput
             className="flex-1 py-3 text-base font-bold text-ink"
             value={priceDraft}
             onChangeText={setPriceDraft}
@@ -183,7 +184,7 @@ export function VariantEditModal({
       <Field label="Compare at price">
         <View className="flex-row items-center border border-gray-200 rounded-xl bg-gray-50 px-3">
           <Text className="text-base font-bold text-ink mr-1">{currencySymbol}</Text>
-          <TextInput
+          <KeyboardTextInput
             className="flex-1 py-3 text-base font-bold text-ink"
             value={compareAtPriceDraft}
             onChangeText={setCompareAtPriceDraft}
@@ -196,7 +197,7 @@ export function VariantEditModal({
         </View>
       </Field>
       <Field label="Stock">
-        <TextInput
+        <KeyboardTextInput
           className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-base font-bold text-ink"
           value={stockDraft}
           onChangeText={setStockDraft}
@@ -206,7 +207,7 @@ export function VariantEditModal({
         />
       </Field>
       <Field label="SKU">
-        <TextInput
+        <KeyboardTextInput
           className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-base font-bold text-ink"
           value={skuDraft}
           onChangeText={setSkuDraft}

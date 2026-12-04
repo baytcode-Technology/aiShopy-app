@@ -120,7 +120,7 @@ export function DeleteAccountSection({ storeName, variant = 'card' }: Props) {
             ? 'All account data and stores you own will be permanently removed. You will be signed out immediately.'
             : 'Your account and staff access will be permanently removed. Stores you work in as staff are not deleted. You will be signed out immediately.'
         }
-        confirmLabel="Delete account"
+        confirmLabel="Delete forever"
         confirmVariant="danger"
         loading={deleting}
         onConfirm={() => void handleDelete()}

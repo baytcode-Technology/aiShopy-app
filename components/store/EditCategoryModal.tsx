@@ -1,5 +1,6 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useEffect, useState, type ReactNode } from 'react'
-import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Pressable, Text,  View } from 'react-native'
 import { ThemeSwitch } from '@/components/ui/ThemeSwitch'
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { CategoryImagePicker } from '@/components/store/CategoryImagePicker'
@@ -131,7 +132,7 @@ export function EditCategoryModal({
       />
 
       <Field label="Category name">
-        <TextInput
+        <KeyboardTextInput
           className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-lg font-bold text-ink"
           value={name}
           onChangeText={setName}
@@ -151,7 +152,7 @@ export function EditCategoryModal({
       </View>
 
       <Field label="Description">
-        <TextInput
+        <KeyboardTextInput
           className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-[15px] text-ink min-h-[88px]"
           value={description}
           onChangeText={setDescription}

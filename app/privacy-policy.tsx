@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from '@src/lib/support-contact'
 
 export default function PrivacyPolicyScreen() {
   return (
-    <LegalScreen title="Privacy policy" subtitle="How we handle your data" lastUpdated="3 Sep 2026">
+    <LegalScreen title="Privacy policy" subtitle="How we handle your data" lastUpdated="4 Dec 2026">
       <LegalSection title="Who this applies to">
         This policy describes how AiShopy collects and uses information when you use our merchant
         app, storefront, and related services. If you have questions, email {SUPPORT_EMAIL}.
@@ -19,8 +19,10 @@ export default function PrivacyPolicyScreen() {
 
       <LegalSection title="How we use information">
         We use this information to provide your store, process orders, send notifications, support
-        chat and inbox features, improve the product, and keep accounts secure. We do not sell your
-        personal information.
+        chat and inbox features, improve the product, and keep accounts secure. The mobile app
+        also sends app events to Meta, such as install, sign-up, trial start, and subscription
+        payment, so we can measure ads. On iOS this uses the tracking choice you make. We do not
+        sell your personal information.
       </LegalSection>
 
       <LegalSection title="Chat Boat and third-party AI">
@@ -35,7 +37,8 @@ export default function PrivacyPolicyScreen() {
       <LegalSection title="Service Providers We Use">
         Service providers we use include Supabase (hosting/database), Expo (push notifications),
         Razorpay (payments), RevenueCat (subscription billing), OpenAI and/or TokenBee (Chat Boat
-        reply generation using gpt-4o-mini), and Meta Platforms (WhatsApp/Instagram messaging).
+        reply generation using gpt-4o-mini), and Meta Platforms (WhatsApp/Instagram messaging and
+        app events used to measure ads).
       </LegalSection>
 
       <LegalSection title="WhatsApp, Instagram, and payments">

@@ -16,12 +16,13 @@ import {
   Modal as RNModal,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
   View,
 } from 'react-native'
+import { FormScrollView, ScrollFieldProvider } from '@/components/ui/KeyboardScrollBody'
+import { useKeyboardInset } from '@src/hooks/useKeyboardInset'
 import Toast from 'react-native-toast-message'
 import {
   initialWindowMetrics,
@@ -207,6 +208,7 @@ function SleekModalSheet({
   bodyScroll = true,
 }: Props) {
   const insets = useSafeAreaInsets()
+  const keyboardHeight = useKeyboardInset()
   const { height: windowHeight } = useWindowDimensions()
   const usesSheetSizing = minHeightRatio != null || maxHeightRatio != null
   const sheetMinHeight = minHeightRatio != null ? windowHeight * minHeightRatio : undefined
@@ -214,6 +216,7 @@ function SleekModalSheet({
     maxHeightRatio != null ? windowHeight * maxHeightRatio : windowHeight * 0.92
 
   const footerBottomPadding = Math.max(insets.bottom, FOOTER_PADDING_MIN)
+  const sheetScrollRef = useRef<RNScrollView>(null)
   const scrollExtraBottomPadding = footer ? 0 : Math.max(insets.bottom, 0)
 
   const [chromeHeight, setChromeHeight] = useState(0)
@@ -331,8 +334,9 @@ function SleekModalSheet({
           </View>
 
           {bodyScroll ? (
-            <ScrollView
-              ref={scrollViewRef}
+            <ScrollFieldProvider scrollRef={scrollViewRef ?? sheetScrollRef}>
+            <FormScrollView
+              scrollRef={scrollViewRef ?? sheetScrollRef}
               className={cn(!usesSheetSizing && 'max-h-[560px]', scrollClassName)}
               style={
                 usesSheetSizing && bodyHeight != null
@@ -342,15 +346,19 @@ function SleekModalSheet({
                   : undefined
               }
               contentContainerClassName="px-6 py-5 gap-5"
-              contentContainerStyle={scrollContentContainerStyle}
+              contentContainerStyle={[
+                scrollContentContainerStyle,
+                keyboardHeight > 0 ? { paddingBottom: keyboardHeight + 24 } : null,
+              ]}
               onContentSizeChange={usesSheetSizing ? (_, h) => setContentHeight(h) : undefined}
-              scrollEnabled={usesSheetSizing ? scrollable : true}
+              scrollEnabled={usesSheetSizing ? scrollable || keyboardHeight > 0 : true}
               keyboardShouldPersistTaps="handled"
               automaticallyAdjustKeyboardInsets
-              showsVerticalScrollIndicator={usesSheetSizing && scrollable}
+              showsVerticalScrollIndicator={usesSheetSizing && (scrollable || keyboardHeight > 0)}
             >
               {children}
-            </ScrollView>
+            </FormScrollView>
+            </ScrollFieldProvider>
           ) : (
             <View
               className="px-6 py-5 flex-1"

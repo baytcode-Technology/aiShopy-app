@@ -28,6 +28,7 @@ import {
 import { isGoogleAuthFlowInProgress, setGoogleAuthFlowInProgress } from '@src/lib/auth-flow-guard'
 import { clearNativeGoogleSignInSession } from '@src/lib/google-native-session'
 import { emailFromAccessToken } from '@src/lib/jwt-email'
+import { logMetaCompleteRegistration } from '@src/lib/meta-app-events'
 import {
   ensureValidSession,
   isAccessTokenExpired,
@@ -90,12 +91,16 @@ async function restoreUserFromStorage(): Promise<AuthUser | null> {
 async function applyAuthSession(
   data: { user: AuthUser; session: AuthSession },
   setUser: (user: AuthUser) => void,
-  setIsAuthenticated: (value: boolean) => void
+  setIsAuthenticated: (value: boolean) => void,
+  registrationMethod?: 'email' | 'google' | 'apple'
 ) {
   setSigningOut(false)
   await saveAuthSession(data.session, data.user)
   if (data.user.id) {
     void identifyRevenueCatUser(data.user.id).catch(() => undefined)
+  }
+  if (data.user.isNewUser && registrationMethod) {
+    logMetaCompleteRegistration(registrationMethod)
   }
   setUser(data.user)
   setIsAuthenticated(true)
@@ -261,18 +266,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const verifyOtp = useCallback(async (email: string, otp: string) => {
     const res = await withTransientNetworkRetry(() => verifyOtpApi(email, otp))
-    await applyAuthSession(res.data, setUser, setIsAuthenticated)
+    await applyAuthSession(res.data, setUser, setIsAuthenticated, 'email')
   }, [])
 
   const signInWithGoogle = useCallback(async (idToken: string) => {
     const res = await withTransientNetworkRetry(() => signInWithGoogleApi(idToken))
-    await applyAuthSession(res.data, setUser, setIsAuthenticated)
+    await applyAuthSession(res.data, setUser, setIsAuthenticated, 'google')
   }, [])
 
   const signInWithGoogleAuthCode = useCallback(
     async (input: { code: string; redirectUri: string; codeVerifier: string }) => {
       const res = await withTransientNetworkRetry(() => signInWithGoogleAuthCodeApi(input))
-      await applyAuthSession(res.data, setUser, setIsAuthenticated)
+      await applyAuthSession(res.data, setUser, setIsAuthenticated, 'google')
     },
     []
   )
@@ -287,7 +292,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }) => {
       const res = await withTransientNetworkRetry(() => signInWithAppleApi(input))
-      await applyAuthSession(res.data, setUser, setIsAuthenticated)
+      await applyAuthSession(res.data, setUser, setIsAuthenticated, 'apple')
     },
     []
   )

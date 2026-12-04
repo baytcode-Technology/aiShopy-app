@@ -1,3 +1,4 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { VariantImageTile } from "@/components/store/VariantImageTile";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -17,7 +18,7 @@ import {
 } from "@src/lib/variant-options";
 import Colors from "@src/theme/colors";
 import { useMemo, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text,  View } from "react-native";
 
 type Props = {
   options: VariantOption[];
@@ -138,7 +139,7 @@ export function ShopifyVariantEditor({
                   />
                 </IconButton>
               </View>
-              <TextInput
+              <KeyboardTextInput
                 className={inputClass}
                 placeholder="e.g. Size"
                 placeholderTextColor={Colors.text.muted}
@@ -148,7 +149,7 @@ export function ShopifyVariantEditor({
               <Caption>Values</Caption>
               {opt.values.map((val, vi) => (
                 <View key={vi} className="flex-row items-center gap-2">
-                  <TextInput
+                  <KeyboardTextInput
                     className={`${inputClass} flex-1`}
                     placeholder="e.g. Medium"
                     placeholderTextColor={Colors.text.muted}
@@ -235,7 +236,7 @@ export function ShopifyVariantEditor({
                       <Label className="mb-1 normal-case tracking-normal text-[10px]">
                         Price
                       </Label>
-                      <TextInput
+                      <KeyboardTextInput
                         className={miniInputClass}
                         value={v.price}
                         onChangeText={(price) => updateVariant(v.id, { price })}
@@ -248,7 +249,7 @@ export function ShopifyVariantEditor({
                       <Label className="mb-1 normal-case tracking-normal text-[10px]">
                         Compare at
                       </Label>
-                      <TextInput
+                      <KeyboardTextInput
                         className={miniInputClass}
                         value={v.compareAtPrice}
                         onChangeText={(compareAtPrice) =>
@@ -263,7 +264,7 @@ export function ShopifyVariantEditor({
                       <Label className="mb-1 normal-case tracking-normal text-[10px]">
                         Stock
                       </Label>
-                      <TextInput
+                      <KeyboardTextInput
                         className={miniInputClass}
                         value={v.stockQty}
                         onChangeText={(stockQty) =>
@@ -276,7 +277,7 @@ export function ShopifyVariantEditor({
                       <Label className="mb-1 normal-case tracking-normal text-[10px]">
                         SKU
                       </Label>
-                      <TextInput
+                      <KeyboardTextInput
                         className={miniInputClass}
                         value={v.sku}
                         onChangeText={(sku) => updateVariant(v.id, { sku })}

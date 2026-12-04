@@ -29,6 +29,7 @@ import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
+import { FormScrollView, ScrollFieldProvider } from "@/components/ui/KeyboardScrollBody";
 import { AuthKeyboardContext } from "./auth-keyboard-context";
 import { useAppTheme } from "@src/contexts/theme-context";
 
@@ -169,8 +170,9 @@ export function AuthLayout({ title, subtitle, children, footer }: Props) {
   return (
     <AuthKeyboardContext.Provider value={keyboardContext}>
       <SafeAreaView className="flex-1 bg-gray-100" edges={["top", "bottom"]}>
-        <ScrollView
-          ref={scrollRef}
+        <ScrollFieldProvider scrollRef={scrollRef}>
+        <FormScrollView
+          scrollRef={scrollRef}
           className="flex-1"
           contentContainerStyle={[
             styles.scrollContent,
@@ -214,7 +216,8 @@ export function AuthLayout({ title, subtitle, children, footer }: Props) {
               </View>
             ) : null}
           </Animated.View>
-        </ScrollView>
+        </FormScrollView>
+        </ScrollFieldProvider>
       </SafeAreaView>
     </AuthKeyboardContext.Provider>
   );

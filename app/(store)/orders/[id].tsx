@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
-import { ActivityIndicator, ScrollView, View } from 'react-native'
-import { useKeyboardInset } from '@src/hooks/useKeyboardInset'
+import { ActivityIndicator, View } from 'react-native'
+import { KeyboardScrollBody } from '@/components/ui/KeyboardScrollBody'
 import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router'
 import { OrderStatusPickerSheet } from '@/components/store/OrderStatusPickerSheet'
 import { OrderStatusRow } from '@/components/store/OrderStatusRow'
@@ -42,7 +42,6 @@ export default function OrderDetailScreen() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [pickerField, setPickerField] = useState<OrderStatusField | null>(null)
-  const keyboardHeight = useKeyboardInset()
 
   const load = useCallback(async () => {
     if (!Number.isFinite(id) || !store?.id) return
@@ -143,13 +142,11 @@ export default function OrderDetailScreen() {
             </View>
           ) : null}
 
-          <ScrollView
+          <KeyboardScrollBody
             className="flex-1"
-            contentContainerClassName="px-5 pt-4 gap-4"
-            contentContainerStyle={{ paddingBottom: 32 + keyboardHeight }}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            automaticallyAdjustKeyboardInsets
+            contentContainerClassName="px-5 pt-4 gap-4 grow"
+            closedBottomPadding={32}
+            openBottomGap={24}
           >
             <AnimatedFadeIn className="gap-4">
               <OrderSummaryCard order={order} currency={store?.currency} />
@@ -231,7 +228,7 @@ export default function OrderDetailScreen() {
                 </View>
               ) : null}
             </AnimatedFadeIn>
-          </ScrollView>
+          </KeyboardScrollBody>
         </View>
       )}
 

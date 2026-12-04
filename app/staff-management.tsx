@@ -1,10 +1,11 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
+  
   View,
 } from "react-native";
 import { router, useFocusEffect } from "expo-router";
@@ -254,7 +255,7 @@ export default function StaffManagementScreen() {
           <Caption className="text-gray-500 uppercase tracking-widest text-[10px]">
             Email
           </Caption>
-          <TextInput
+          <KeyboardTextInput
             className="min-h-12 rounded-2xl border border-gray-200 bg-gray-50 px-4 text-[16px] text-ink"
             placeholder="teammate@example.com"
             placeholderTextColor={Colors.text.muted}

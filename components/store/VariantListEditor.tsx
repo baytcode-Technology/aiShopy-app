@@ -1,5 +1,6 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useState } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { Text,  View } from 'react-native'
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { VariantImageTile } from '@/components/store/VariantImageTile'
 import { ProductStatusBadge } from '@/components/store/ProductStatusBadge'
@@ -146,7 +147,7 @@ export function VariantListEditor({ productId, variants, onChange, basePrice }: 
               </View>
               </View>
             </View>
-            <TextInput
+            <KeyboardTextInput
               className={fieldInputClass}
               value={v.name}
               onChangeText={(name) => update(v.id, { name })}
@@ -156,7 +157,7 @@ export function VariantListEditor({ productId, variants, onChange, basePrice }: 
             <View className="flex-row gap-2">
               <View className="flex-1">
                 <Label className="mb-1 normal-case tracking-normal text-[10px]">Price</Label>
-                <TextInput
+                <KeyboardTextInput
                   className={fieldInputClass}
                   value={v.price}
                   onChangeText={(price) => update(v.id, { price })}
@@ -167,7 +168,7 @@ export function VariantListEditor({ productId, variants, onChange, basePrice }: 
               </View>
               <View className="flex-1">
                 <Label className="mb-1 normal-case tracking-normal text-[10px]">Compare at</Label>
-                <TextInput
+                <KeyboardTextInput
                   className={fieldInputClass}
                   value={v.compareAtPrice}
                   onChangeText={(compareAtPrice) => update(v.id, { compareAtPrice })}
@@ -178,7 +179,7 @@ export function VariantListEditor({ productId, variants, onChange, basePrice }: 
               </View>
               <View className="flex-1">
                 <Label className="mb-1 normal-case tracking-normal text-[10px]">Stock</Label>
-                <TextInput
+                <KeyboardTextInput
                   className={fieldInputClass}
                   value={v.stockQty}
                   onChangeText={(stockQty) => update(v.id, { stockQty })}
@@ -188,7 +189,7 @@ export function VariantListEditor({ productId, variants, onChange, basePrice }: 
             </View>
             <View>
               <Label className="mb-1 normal-case tracking-normal text-[10px]">SKU</Label>
-              <TextInput
+              <KeyboardTextInput
                 className={fieldInputClass}
                 value={v.sku}
                 onChangeText={(sku) => update(v.id, { sku })}

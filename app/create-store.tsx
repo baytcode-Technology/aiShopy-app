@@ -36,10 +36,6 @@ type FieldErrors = Partial<Record<keyof CreateStoreFormValues, string>>
 const STORE_NAME_TAKEN_TOAST =
   'This store name is already taken. Change the store name.'
 const STORE_NAME_TAKEN_HELPER = 'Already exists. Change the store name.'
-const CONTACT_TAKEN_TOAST =
-  'This contact number is already registered. Use a different number or leave it blank.'
-const CONTACT_TAKEN_HELPER =
-  'Already registered. Use a different number or leave it blank.'
 
 export default function CreateStoreScreen() {
   const { signOut } = useAuth()
@@ -137,11 +133,6 @@ export default function CreateStoreScreen() {
       if (code === 'SLUG_EXISTS' || code === 'CONFLICT') {
         setErrors({ name: STORE_NAME_TAKEN_HELPER })
         showError(STORE_NAME_TAKEN_TOAST)
-        return
-      }
-      if (code === 'WHATSAPP_EXISTS') {
-        setErrors({ whatsapp_number: CONTACT_TAKEN_HELPER })
-        showError(CONTACT_TAKEN_TOAST)
         return
       }
       showError(e)

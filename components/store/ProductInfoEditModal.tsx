@@ -1,5 +1,6 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useEffect, useState, type ReactNode } from 'react'
-import { ActivityIndicator, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Text,  View } from 'react-native'
 import { Button } from '@/components/ui/Button'
 import { SleekModal } from '@/components/ui/Modal'
 import { updateProduct } from '@src/api/products'
@@ -125,7 +126,7 @@ export function ProductInfoEditModal({
       }
     >
       <Field label="Product name">
-        <TextInput
+        <KeyboardTextInput
           className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-lg font-bold text-ink"
           value={name}
           onChangeText={setName}
@@ -136,7 +137,7 @@ export function ProductInfoEditModal({
       <Field label="Price">
         <View className="flex-row items-center border border-gray-200 rounded-xl bg-gray-50 px-3">
           <Text className="text-base font-bold text-ink mr-1">{currencySymbol}</Text>
-          <TextInput
+          <KeyboardTextInput
             className="flex-1 py-3 text-base font-bold text-ink"
             value={price}
             onChangeText={setPrice}
@@ -149,7 +150,7 @@ export function ProductInfoEditModal({
       <Field label="Compare at price">
         <View className="flex-row items-center border border-gray-200 rounded-xl bg-gray-50 px-3">
           <Text className="text-base font-bold text-ink mr-1">{currencySymbol}</Text>
-          <TextInput
+          <KeyboardTextInput
             className="flex-1 py-3 text-base font-bold text-ink"
             value={compareAtPrice}
             onChangeText={setCompareAtPrice}
@@ -164,7 +165,7 @@ export function ProductInfoEditModal({
       <View className="flex-row gap-3">
         <View className="flex-1">
           <Field label="Stock">
-            <TextInput
+            <KeyboardTextInput
               className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-base font-bold text-ink"
               value={stock}
               onChangeText={setStock}
@@ -176,7 +177,7 @@ export function ProductInfoEditModal({
         </View>
         <View className="flex-1">
           <Field label="SKU">
-            <TextInput
+            <KeyboardTextInput
               className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-base font-bold text-ink"
               value={sku}
               onChangeText={setSku}
@@ -197,7 +198,7 @@ export function ProductInfoEditModal({
         </View>
       </View>
       <Field label="Description">
-        <TextInput
+        <KeyboardTextInput
           className="border border-gray-200 rounded-xl bg-gray-50 px-3 py-3 text-[15px] text-ink min-h-[88px]"
           value={description}
           onChangeText={setDescription}

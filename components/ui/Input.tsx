@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  Keyboard,
   LayoutChangeEvent,
   Text,
   TextInput,
@@ -8,7 +9,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-import { useScrollFieldIntoView } from '@/components/ui/Screen'
+import { useFieldFocusChain, useScrollFieldIntoView } from '@/components/ui/KeyboardScrollBody'
 import { cn } from '@src/lib/cn'
 import Colors from '@src/theme/colors'
 import { Label } from './Typography'
@@ -33,11 +34,23 @@ export function Input({
   containerOnLayout,
   onFocus,
   onBlur,
+  onSubmitEditing,
+  returnKeyType,
+  blurOnSubmit,
+  multiline,
   ...props
 }: Props) {
   const [focused, setFocused] = useState(false)
   const containerRef = useRef<View>(null)
+  const inputRef = useRef<TextInput>(null)
   const scrollField = useScrollFieldIntoView()
+  const focusChain = useFieldFocusChain()
+
+  useEffect(() => {
+    const input = inputRef.current
+    if (!input || !focusChain || multiline) return
+    return focusChain.register(input)
+  }, [focusChain, multiline])
 
   return (
     <View
@@ -48,6 +61,7 @@ export function Input({
     >
       <Label>{label}</Label>
       <TextInput
+        ref={inputRef}
         placeholderTextColor={Colors.text.muted}
         selectionColor={Colors.brand.primary}
         className={cn(
@@ -57,6 +71,15 @@ export function Input({
           inputClassName,
           className
         )}
+        {...props}
+        multiline={multiline}
+        returnKeyType={returnKeyType ?? (focusChain && !multiline ? 'next' : undefined)}
+        blurOnSubmit={blurOnSubmit ?? (focusChain && !multiline ? false : undefined)}
+        onSubmitEditing={(e) => {
+          onSubmitEditing?.(e)
+          if (onSubmitEditing || multiline || !focusChain || !inputRef.current) return
+          if (!focusChain.focusNext(inputRef.current)) Keyboard.dismiss()
+        }}
         onFocus={(e) => {
           setFocused(true)
           onFocus?.(e)
@@ -68,7 +91,6 @@ export function Input({
           setFocused(false)
           onBlur?.(e)
         }}
-        {...props}
       />
       {error ? (
         <Text className="text-[12px] font-medium text-[#E11D48] pl-0.5 mt-0.5">

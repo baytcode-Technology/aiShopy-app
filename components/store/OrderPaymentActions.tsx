@@ -40,12 +40,7 @@ export function OrderPaymentActions({ order, payment, saving, onConfirmPayment }
       <Text className="text-[15px] font-semibold text-ink">
         {awaitingUpi ? 'Awaiting UPI payment' : 'Cash on delivery'}
       </Text>
-      <Text
-        className={cn(
-          'text-[14px] leading-5',
-          isDark ? 'text-gray-300' : 'text-gray-600',
-        )}
-      >
+      <Text className="text-[14px] leading-5 text-gray-600">
         {awaitingUpi
           ? 'Confirm this order after you receive the UPI transfer from the customer.'
           : 'Mark payment received after you or your delivery partner collects cash.'}

@@ -1,9 +1,10 @@
+import { KeyboardTextInput } from '@/components/ui/KeyboardTextInput'
 import { useEffect, useState } from 'react'
 import {
   ActivityIndicator,
   Pressable,
   Text,
-  TextInput,
+  
   View,
   type TextInputProps,
 } from 'react-native'
@@ -111,7 +112,7 @@ export function InlineEditableValue({
                   {prefix}
                 </Text>
               ) : null}
-              <TextInput
+              <KeyboardTextInput
                 className={cn(
                   'font-extrabold text-ink p-0 min-w-[80px]',
                   size === 'lg' ? 'text-[32px]' : 'text-base'
